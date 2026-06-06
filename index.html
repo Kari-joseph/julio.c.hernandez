@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julio César Hernandez | Fleet Management & Heavy Equipment Expert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --steel: #c8d4dc;
+  --steel-dark: #8fa3b0;
+  --orange: #e8650a;
+  --orange-glow: #ff7a1a;
+  --amber: #f5a623;
+  --bg: #0d0e10;
+  --bg2: #141618;
+  --bg3: #1a1d20;
+  --bg4: #202428;
+  --white: #eef2f5;
+  --text-muted: rgba(200,212,220,0.55);
+  --glass: rgba(200,212,220,0.04);
+  --glass-border: rgba(200,212,220,0.1);
+  --orange-glass: rgba(232,101,10,0.08);
+  --orange-border: rgba(232,101,10,0.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+  cursor:auto;
+}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:var(--bg);z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s;}
+.pre-logo{font-family:'Barlow Condensed',sans-serif;font-size:5rem;font-weight:900;color:var(--orange);letter-spacing:10px;text-transform:uppercase;position:relative;}
+.pre-logo::after{content:'';position:absolute;bottom:-8px;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--orange),transparent);animation:shimmer-line 1.5s linear infinite;}
+@keyframes shimmer-line{0%{background-position:-200px}100%{background-position:200px}}
+.pre-sub{font-family:'Share Tech Mono',monospace;color:var(--steel-dark);font-size:.7rem;letter-spacing:6px;margin-top:20px;animation:blink .9s step-end infinite;}
+@keyframes blink{50%{opacity:0}}
+.pre-bar{width:280px;height:2px;background:var(--bg3);margin-top:35px;overflow:hidden;}
+.pre-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--amber),var(--orange));background-size:200%;animation:loadbar 2.2s ease forwards,shimmer 1s linear infinite;}
+@keyframes loadbar{from{width:0}to{width:100%}}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.pre-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.3) 2px,rgba(0,0,0,.3) 4px);pointer-events:none;animation:scanMove 8s linear infinite;}
+@keyframes scanMove{0%{background-position:0 0}100%{background-position:0 100px}}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px;}
+
+/* CANVAS */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.25;}
+
+/* SCANLINE OVERLAY */
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px);}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(13,14,16,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,101,10,.15);padding:0 50px;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;color:var(--orange);letter-spacing:5px;text-transform:uppercase;}
+.nav-links{display:flex;gap:35px;list-style:none;}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;transition:color .3s;position:relative;}
+.nav-links a::before{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--orange);transition:width .3s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-links a:hover::before{width:100%;}
+.nav-status{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--orange);letter-spacing:2px;}
+.status-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:pulse-dot 1.5s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(232,101,10,.4)}50%{box-shadow:0 0 0 6px rgba(232,101,10,0)}}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:60px;overflow:hidden;}
+.hero-industrial-bg{position:absolute;inset:0;}
+.hero-industrial-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 60% 50%,rgba(232,101,10,.06),transparent 65%);}
+.hero-industrial-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 30%,transparent 70%,var(--bg) 100%);}
+
+/* STEEL GRID */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,212,220,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,212,220,.03) 1px,transparent 1px);background-size:80px 80px;}
+.hero-diag{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(232,101,10,.015) 60px,rgba(232,101,10,.015) 61px);}
+
+/* EXCAVATOR 3D SVG */
+.hero-machine{position:absolute;right:-5%;bottom:0;width:55%;max-width:700px;opacity:.12;pointer-events:none;z-index:1;}
+
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1250px;margin:0 auto;padding:80px 50px;}
+.hero-text{order:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;background:var(--orange-glass);border:1px solid var(--orange-border);font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--orange);letter-spacing:4px;text-transform:uppercase;margin-bottom:25px;opacity:0;animation:fadeUp .8s .4s forwards;}
+.badge-icon{font-size:.9rem;}
+.hero-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4rem,7vw,6.5rem);font-weight:900;line-height:.85;text-transform:uppercase;opacity:0;animation:fadeUp .8s .6s forwards;}
+.hero-name .line1{color:var(--white);letter-spacing:4px;}
+.hero-name .line2{color:var(--orange);letter-spacing:4px;text-shadow:0 0 40px rgba(232,101,10,.4);}
+.hero-name .accent{display:block;width:60px;height:4px;background:var(--orange);margin:15px 0;}
+.hero-sub{font-size:1rem;color:var(--text-muted);line-height:1.6;margin:20px 0;font-weight:300;letter-spacing:.5px;opacity:0;animation:fadeUp .8s .8s forwards;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0;opacity:0;animation:fadeUp .8s 1s forwards;}
+.h-tag{padding:5px 14px;border:1px solid rgba(200,212,220,.15);font-size:.68rem;letter-spacing:2px;color:var(--text-muted);background:var(--glass);transition:all .3s;}
+.h-tag:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-glass);}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap;margin-top:35px;opacity:0;animation:fadeUp .8s 1.2s forwards;}
+.btn-primary{padding:14px 32px;background:var(--orange);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all .3s;position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);transform:translateX(-100%);transition:transform .3s;}
+.btn-primary:hover::before{transform:translateX(0);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(232,101,10,.4);}
+.btn-ghost{padding:13px 30px;border:1px solid rgba(200,212,220,.2);color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;background:transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all .3s;}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-3px);}
+
+/* PHOTO */
+.hero-photo{order:2;display:flex;justify-content:center;align-items:center;}
+.photo-frame{position:relative;width:340px;height:340px;animation:float3d 7s ease-in-out infinite;}
+@keyframes float3d{0%,100%{transform:translateY(0) perspective(800px) rotateY(0deg);}33%{transform:translateY(-12px) perspective(800px) rotateY(4deg);}66%{transform:translateY(-6px) perspective(800px) rotateY(-4deg);}}
+.photo-outer{position:absolute;inset:-25px;border:1px solid rgba(232,101,10,.2);animation:spin-slow 20s linear infinite;}
+.photo-outer::before,
+.photo-outer::after{content:'';position:absolute;width:20px;height:20px;border-color:var(--orange);border-style:solid;}
+.photo-outer::before{top:-2px;left:-2px;border-width:2px 0 0 2px;}
+.photo-outer::after{bottom:-2px;right:-2px;border-width:0 2px 2px 0;}
+@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.photo-inner{position:absolute;inset:-10px;border:1px dashed rgba(200,212,220,.1);animation:spin-slow 30s linear infinite reverse;}
+.photo-circle{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid var(--orange);box-shadow:0 0 0 6px rgba(232,101,10,.08),0 0 50px rgba(232,101,10,.2),0 0 100px rgba(232,101,10,.08),inset 0 0 30px rgba(0,0,0,.4);}
+.photo-circle img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.08);}
+.photo-circle::after{content:'';position:absolute;inset:0;background:linear-gradient(45deg,rgba(232,101,10,.08),transparent,rgba(200,212,220,.05));}
+.photo-exp-badge{position:absolute;bottom:-5px;right:-5px;width:85px;height:85px;background:var(--orange);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(232,101,10,.5);z-index:3;}
+.badge-num{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;color:#fff;line-height:1;}
+.badge-txt{font-size:.5rem;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:1.5px;text-align:center;line-height:1.3;}
+.photo-tag{position:absolute;top:10px;left:-30px;background:var(--bg3);border:1px solid var(--orange-border);padding:8px 16px;font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--orange);letter-spacing:2px;animation:fadeUp .8s 1.5s forwards;opacity:0;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:100px 50px;}
+.section-header{text-align:center;margin-bottom:70px;}
+.section-label{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--orange);letter-spacing:6px;text-transform:uppercase;display:block;margin-bottom:12px;}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:900;text-transform:uppercase;letter-spacing:4px;color:var(--white);line-height:1;}
+.section-title span{color:var(--orange);}
+.section-divider{display:flex;align-items:center;gap:15px;justify-content:center;margin-top:18px;}
+.sdiv-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--orange));}
+.sdiv-icon{color:var(--orange);font-size:.9rem;}
+.sdiv-line.right{background:linear-gradient(90deg,var(--orange),transparent);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start;}
+.about-text-card{background:var(--bg3);border:1px solid var(--glass-border);padding:45px;position:relative;overflow:hidden;}
+.about-text-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--amber),transparent);}
+.about-text-card::after{content:'INGÉNIEUR MÉCANICIEN';position:absolute;top:15px;right:15px;font-family:'Share Tech Mono',monospace;font-size:.55rem;color:rgba(232,101,10,.25);letter-spacing:2px;}
+.about-text-card p{color:var(--text-muted);line-height:1.9;margin-bottom:14px;font-size:.95rem;font-weight:300;}
+.expertise-stack{display:flex;flex-direction:column;gap:12px;}
+.exp-row{display:flex;align-items:center;gap:15px;padding:16px 20px;background:var(--bg3);border-left:3px solid var(--orange);border-top:1px solid var(--glass-border);border-right:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);transition:all .3s;}
+.exp-row:hover{background:var(--bg4);border-left-color:var(--amber);transform:translateX(6px);}
+.exp-icon{font-size:1.5rem;flex-shrink:0;}
+.exp-info{flex:1;}
+.exp-name{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);}
+.exp-detail{font-size:.72rem;color:var(--text-muted);letter-spacing:1px;margin-top:2px;}
+
+/* KPI */
+#kpi{background:var(--bg);padding:80px 50px;}
+.kpi-row{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.kpi-block{text-align:center;padding:50px 25px;background:var(--bg2);position:relative;overflow:hidden;transition:all .4s;}
+.kpi-block::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.kpi-block:hover::before{transform:scaleX(1);}
+.kpi-block:hover{background:var(--bg3);}
+.kpi-block:nth-child(2){background:var(--bg3);}
+.kpi-block:nth-child(4){background:var(--bg3);}
+.kpi-icon{font-size:2rem;margin-bottom:15px;opacity:.6;}
+.kpi-val{font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:900;color:var(--orange);line-height:1;text-shadow:0 0 30px rgba(232,101,10,.3);}
+.kpi-lbl{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--text-muted);letter-spacing:4px;text-transform:uppercase;margin-top:8px;}
+
+/* TIMELINE */
+#experience{background:var(--bg2);}
+.timeline{max-width:950px;margin:0 auto;position:relative;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--orange),rgba(232,101,10,.1));transform:translateX(-50%);}
+.tl-item{display:grid;grid-template-columns:1fr 50px 1fr;gap:0;margin-bottom:45px;align-items:start;}
+.tl-card{background:var(--bg3);border:1px solid var(--glass-border);padding:28px;position:relative;overflow:hidden;transition:all .4s;}
+.tl-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .4s;}
+.tl-card:hover::before{transform:scaleY(1);}
+.tl-card:hover{border-color:rgba(232,101,10,.3);box-shadow:0 15px 40px rgba(0,0,0,.5);transform:translateY(-4px);}
+.tl-dot{display:flex;justify-content:center;padding-top:22px;}
+.tl-dot-inner{width:14px;height:14px;background:var(--orange);border-radius:2px;transform:rotate(45deg);box-shadow:0 0 15px rgba(232,101,10,.6);animation:pulse-dot 2s ease-in-out infinite;}
+.tl-empty{}
+.tl-company{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:900;color:var(--orange);letter-spacing:3px;text-transform:uppercase;margin-bottom:5px;}
+.tl-role{font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:5px;letter-spacing:.5px;}
+.tl-date{font-family:'Share Tech Mono',monospace;font-size:.67rem;color:var(--text-muted);letter-spacing:2px;margin-bottom:10px;}
+.tl-loc{display:inline-block;padding:3px 10px;border:1px solid rgba(200,212,220,.1);font-size:.72rem;color:var(--text-muted);margin-bottom:10px;}
+.tl-desc{font-size:.82rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+
+/* SKILLS */
+#skills{background:var(--bg);}
+.skills-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:35px;}
+.skill-item{}
+.skill-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.skill-name{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--steel);letter-spacing:2px;}
+.skill-pct{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--orange);}
+.skill-track{height:3px;background:var(--bg3);position:relative;overflow:hidden;}
+.skill-fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--amber));transition:width 1.6s cubic-bezier(.19,1,.22,1);position:relative;}
+.skill-fill::after{content:'';position:absolute;right:0;top:-4px;width:11px;height:11px;background:var(--orange);border-radius:2px;transform:rotate(45deg);box-shadow:0 0 10px var(--orange);}
+
+/* SOFTWARE */
+#software{background:var(--bg2);}
+.sw-grid{max-width:1050px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:15px;}
+.sw-card{background:var(--bg3);border:1px solid var(--glass-border);padding:28px 15px;text-align:center;transition:all .4s;position:relative;overflow:hidden;}
+.sw-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,101,10,.05),transparent);opacity:0;transition:opacity .3s;}
+.sw-card:hover::after{opacity:1;}
+.sw-card:hover{border-color:rgba(232,101,10,.35);transform:translateY(-5px) rotateX(5deg);box-shadow:0 15px 35px rgba(0,0,0,.5);}
+.sw-icon{font-size:2rem;margin-bottom:10px;}
+.sw-name{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--steel-dark);letter-spacing:2px;}
+
+/* LANGUAGES */
+#languages{background:var(--bg);}
+.lang-grid{max-width:850px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:25px;text-align:center;}
+.lang-item{display:flex;flex-direction:column;align-items:center;gap:15px;}
+.lang-circle{position:relative;width:100px;height:100px;}
+.lang-svg{transform:rotate(-90deg);}
+.lang-track{fill:none;stroke:var(--bg3);stroke-width:5;}
+.lang-prog{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:square;stroke-dasharray:251;stroke-dashoffset:251;transition:stroke-dashoffset 2s cubic-bezier(.19,1,.22,1);}
+.lang-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;color:var(--orange);}
+.lang-name{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:3px;color:var(--steel-dark);text-transform:uppercase;}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--bg2);}
+.cert-grid{max-width:950px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.cert-card{background:var(--bg3);border:1px solid var(--glass-border);padding:35px 25px;text-align:center;transition:all .4s;position:relative;overflow:hidden;}
+.cert-card::before{content:'';position:absolute;top:-60px;right:-60px;width:120px;height:120px;border:1px solid rgba(232,101,10,.08);border-radius:50%;transition:all .4s;}
+.cert-card:hover::before{transform:scale(3);opacity:0;}
+.cert-card:hover{border-color:rgba(232,101,10,.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5);}
+.cert-icon{font-size:2.8rem;margin-bottom:15px;}
+.cert-title{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);}
+.cert-badge{margin-top:12px;display:inline-block;padding:4px 14px;background:var(--orange-glass);border:1px solid var(--orange-border);font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--orange);letter-spacing:2px;}
+
+/* CONTACT */
+#contact{background:var(--bg);}
+.contact-shell{max-width:750px;margin:0 auto;background:var(--bg2);border:1px solid var(--glass-border);padding:55px;position:relative;overflow:hidden;}
+.contact-shell::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--amber),var(--orange));background-size:200%;animation:shimmer 2.5s linear infinite;}
+.contact-shell::after{content:'CONTACT';position:absolute;bottom:25px;right:30px;font-family:'Barlow Condensed',sans-serif;font-size:8rem;font-weight:900;color:rgba(232,101,10,.03);letter-spacing:10px;line-height:1;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.c-item{display:flex;align-items:center;gap:15px;padding:20px;background:var(--bg3);border:1px solid var(--glass-border);transition:all .3s;}
+.c-item:hover{border-color:rgba(232,101,10,.3);background:var(--bg4);}
+.c-ico{font-size:1.5rem;color:var(--orange);flex-shrink:0;}
+.c-det{display:flex;flex-direction:column;gap:3px;}
+.c-lbl{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;}
+.c-val{font-size:.88rem;font-weight:600;}
+.c-item a{color:var(--white);text-decoration:none;transition:color .2s;}
+.c-item a:hover{color:var(--orange);}
+.c-full{grid-column:1/-1;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid rgba(232,101,10,.1);padding:30px 50px;display:flex;align-items:center;justify-content:space-between;}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--orange);letter-spacing:5px;}
+.footer-copy{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--text-muted);letter-spacing:2px;}
+
+/* BACK TO TOP */
+#back-top{position:fixed;bottom:30px;right:30px;z-index:1000;width:48px;height:48px;background:var(--orange);color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:all .3s;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);}
+#back-top.visible{opacity:1;pointer-events:all;}
+#back-top:hover{transform:translateY(-5px) scale(1.1);box-shadow:0 10px 25px rgba(232,101,10,.5);}
+
+/* LIGHT MODE */
+body.light{--bg:#e8eaec;--bg2:#dfe1e3;--bg3:#d4d7da;--bg4:#c8cbce;--white:#111315;--glass:rgba(0,0,0,.04);--glass-border:rgba(0,0,0,.12);--text-muted:rgba(0,0,0,.5);}
+
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;text-align:center;gap:50px;}
+  .hero-photo{order:-1;}
+  .hero-tags{justify-content:center;}
+  .hero-btns{justify-content:center;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .timeline::before{left:20px;}
+  .tl-item{grid-template-columns:40px 1fr;}
+  .tl-item .tl-card{grid-column:2;}
+  .tl-item .tl-empty{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;}
+  .sw-grid{grid-template-columns:repeat(3,1fr);}
+  .lang-grid{grid-template-columns:repeat(3,1fr);}
+  .cert-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  section{padding:80px 25px;}
+}
+
+/* BIG MACHINE WATERMARK */
+.section-watermark{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-size:12rem;font-weight:900;color:rgba(232,101,10,.025);letter-spacing:10px;pointer-events:none;white-space:nowrap;line-height:1;}
+
+/* 3D SVG ICONS */
+.ico3d{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(232,101,10,.45));vertical-align:middle;}
+.ico3d svg{overflow:visible;}
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-scanlines"></div>
+  <div class="pre-logo">J·C·H</div>
+  <div class="pre-sub">// SYSTEM INITIALIZING...</div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JULIO CÉSAR HERNANDEZ</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#software">Logiciels</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status"><div class="status-dot"></div>DISPONIBLE</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-industrial-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-diag"></div>
+
+  <!-- BIG SVG EXCAVATOR SILHOUETTE -->
+  <svg class="hero-machine" viewBox="0 0 900 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Tracked base -->
+    <rect x="100" y="380" width="600" height="80" rx="40" fill="#e8650a" opacity="0.9"/>
+    <rect x="80" y="390" width="640" height="60" rx="30" fill="#c8d4dc" opacity="0.5"/>
+    <!-- Wheels -->
+    <circle cx="150" cy="420" r="50" fill="none" stroke="#e8650a" stroke-width="8"/>
+    <circle cx="150" cy="420" r="30" fill="#e8650a" opacity="0.4"/>
+    <circle cx="650" cy="420" r="50" fill="none" stroke="#e8650a" stroke-width="8"/>
+    <circle cx="650" cy="420" r="30" fill="#e8650a" opacity="0.4"/>
+    <!-- Track links -->
+    <rect x="100" y="460" width="600" height="20" rx="10" fill="#c8d4dc" opacity="0.3"/>
+    <!-- Body -->
+    <rect x="200" y="250" width="400" height="150" rx="8" fill="#e8650a" opacity="0.7"/>
+    <rect x="220" y="265" width="360" height="120" rx="6" fill="#c8d4dc" opacity="0.2"/>
+    <!-- Cab -->
+    <rect x="480" y="170" width="180" height="120" rx="6" fill="#e8650a" opacity="0.8"/>
+    <rect x="495" y="180" width="100" height="60" rx="4" fill="#0d0e10" opacity="0.6"/>
+    <rect x="600" y="185" width="45" height="50" rx="3" fill="#0d0e10" opacity="0.4"/>
+    <!-- BOOM ARM -->
+    <line x1="320" y1="300" x2="180" y2="150" stroke="#c8d4dc" stroke-width="28" stroke-linecap="round" opacity="0.8"/>
+    <line x1="180" y1="150" x2="100" y2="60" stroke="#c8d4dc" stroke-width="20" stroke-linecap="round" opacity="0.7"/>
+    <!-- Stick -->
+    <line x1="100" y1="60" x2="30" y2="120" stroke="#e8650a" stroke-width="16" stroke-linecap="round" opacity="0.8"/>
+    <!-- Bucket -->
+    <path d="M30 120 L10 140 L0 170 L50 175 L70 140 Z" fill="#e8650a" opacity="0.9"/>
+    <!-- Cylinders -->
+    <line x1="290" y1="290" x2="210" y2="180" stroke="#f5a623" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+    <line x1="170" y1="155" x2="110" y2="90" stroke="#f5a623" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+    <!-- Counterweight -->
+    <rect x="560" y="320" width="80" height="50" rx="4" fill="#c8d4dc" opacity="0.4"/>
+    <!-- Details -->
+    <circle cx="320" cy="295" r="20" fill="#c8d4dc" opacity="0.5"/>
+    <circle cx="180" cy="150" r="15" fill="#c8d4dc" opacity="0.5"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="badge-icon"><span class="ico3d"><svg width="20" height="20" viewBox="0 0 20 20"><defs><linearGradient id="gearG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="50%" stop-color="#e8650a"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><path d="M17.5 11.2v-2.4l-1.8-.4c-.15-.5-.37-1-.64-1.42l.96-1.56-1.7-1.7-1.56.96c-.43-.27-.93-.5-1.42-.64L10.8 2.5H8.4l-.4 1.8c-.5.15-1 .37-1.42.64L5 3.98l-1.7 1.7.96 1.56c-.27.43-.5.93-.64 1.42L2.5 9.1v2.4l1.8.4c.15.5.37 1 .64 1.42l-.96 1.56 1.7 1.7 1.56-.96c.43.27.93.5 1.42.64l.4 1.8h2.4l.4-1.8c.5-.15 1-.37 1.42-.64l1.56.96 1.7-1.7-.96-1.56c.27-.43.5-.93.64-1.42Z" fill="url(#gearG)"/><circle cx="10" cy="10" r="3" fill="#0d0e10"/><circle cx="10" cy="10" r="2" fill="#c8d4dc" opacity=".4"/></svg></span></span> Fleet & Industrial Operations Expert</div>
+      <h1 class="hero-name">
+        <span class="line1">JULIO</span>
+        <span class="accent"></span>
+        <span class="line2">CÉSAR HERNANDEZ</span>
+      </h1>
+      <p class="hero-sub">Ingénieur Mécanicien · Spécialiste Engins de Chantier<br>Gestion de Flotte · Mining · Projets EPC</p>
+      <div class="hero-tags">
+        <span class="h-tag">🇲🇦 Maroc</span>
+        <span class="h-tag">🇪🇸 Espagne</span>
+        <span class="h-tag">🇨🇲 Cameroun</span>
+        <span class="h-tag">🇬🇦 Gabon</span>
+        <span class="h-tag">🇨🇩 Congo RDC</span>
+        <span class="h-tag">🇭🇹 Haïti</span>
+        <span class="h-tag">🇲🇷 Mauritanie</span>
+        <span class="h-tag">🇳🇨 Nouvelle-Calédonie</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary"><span class="ico3d"><svg width="18" height="18" viewBox="0 0 18 18"><defs><linearGradient id="dlG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><path d="M9 1v11M4 8l5 5 5-5" fill="none" stroke="url(#dlG)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="15" width="16" height="2.5" rx="1.2" fill="url(#dlG)"/></svg></span> Télécharger CV</a>
+        <a href="#contact" class="btn-ghost"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="eml2G" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="1" y="1" width="24" height="18" rx="2" fill="url(#eml2G)"/><polyline points="1,1 13,11 25,1" fill="none" stroke="#c8d4dc" stroke-width="1.5"/><rect x="1" y="1" width="24" height="5" fill="white" opacity=".1"/></svg></span> Me Contacter</a>
+        <a href="https://www.linkedin.com/in/avecesar2007" target="_blank" class="btn-ghost">in LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <div class="photo-outer"></div>
+        <div class="photo-inner"></div>
+        <div class="photo-circle">
+          <img src="data:image/jpeg;base64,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" alt="Julio Cesar"/>
+        </div>
+        <div class="photo-exp-badge">
+          <div class="badge-num">30+</div>
+          <div class="badge-txt">ANS EXP.</div>
+        </div>
+        <div class="photo-tag">CAT · LIEBHERR · KOMATSU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-watermark">EXPERT</div>
+  <div class="section-header reveal">
+    <span class="section-label">// 01 — Profil</span>
+    <h2 class="section-title">À <span>Propos</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="20" height="20" viewBox="0 0 20 20"><defs><linearGradient id="gearG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="50%" stop-color="#e8650a"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><path d="M17.5 11.2v-2.4l-1.8-.4c-.15-.5-.37-1-.64-1.42l.96-1.56-1.7-1.7-1.56.96c-.43-.27-.93-.5-1.42-.64L10.8 2.5H8.4l-.4 1.8c-.5.15-1 .37-1.42.64L5 3.98l-1.7 1.7.96 1.56c-.27.43-.5.93-.64 1.42L2.5 9.1v2.4l1.8.4c.15.5.37 1 .64 1.42l-.96 1.56 1.7 1.7 1.56-.96c.43.27.93.5 1.42.64l.4 1.8h2.4l.4-1.8c.5-.15 1-.37 1.42-.64l1.56.96 1.7-1.7-.96-1.56c.27-.43.5-.93.64-1.42Z" fill="url(#gearG)"/><circle cx="10" cy="10" r="3" fill="#0d0e10"/><circle cx="10" cy="10" r="2" fill="#c8d4dc" opacity=".4"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text-card reveal">
+      <p>Spécialiste des systèmes hydrauliques et expert en électromécanique, bénéficiant d'une solide expérience dans l'entretien et la gestion des équipements industriels, notamment dans les secteurs des Travaux Publics, Forestières, Minières et Oil & Gas.</p>
+      <p>Mon expertise couvre la maintenance des machines BTP et engins de poids lourds, ainsi que la mécanique industrielle. Ma mobilité internationale et mon engagement à la réussite des projets font de moi un atout pour toute organisation.</p>
+      <p>Professionnel expérimenté dans la gestion complète de projets EPC (Engineering, Procurement & Construction), capable d'assurer la conception, l'approvisionnement, la construction et la mise en service d'installations industrielles clés en main.</p>
+    </div>
+    <div class="expertise-stack reveal">
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="wG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="50%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><path d="M16 2a4 4 0 0 0-4 4c0 .5.09 1 .25 1.44L3 16.6 4.4 18l9.16-9.25c.44.16.9.25 1.44.25a4 4 0 1 0 0-8Zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" fill="url(#wG)"/><rect x="2" y="15.5" width="6" height="2.5" rx="1.2" transform="rotate(45 5 16.75)" fill="#e8650a"/></svg></span></span><div class="exp-info"><div class="exp-name">Maintenance Industrielle & TPM</div><div class="exp-detail">Préventive · Curative · Prédictive</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="trG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><rect x="0" y="4" width="16" height="12" rx="1.5" fill="#8fa3b0"/><rect x="1" y="5" width="14" height="10" rx="1" fill="#c8d4dc" opacity=".3"/><path d="M16 6h5.5l3.5 5v4H16V6Z" fill="url(#trG)"/><rect x="19" y="7.5" width="4" height="3" rx=".5" fill="#0d0e10" opacity=".6"/><circle cx="4" cy="17" r="2.5" fill="#141618" stroke="#e8650a" stroke-width="1.5"/><circle cx="4" cy="17" r="1" fill="#8fa3b0"/><circle cx="12" cy="17" r="2.5" fill="#141618" stroke="#e8650a" stroke-width="1.5"/><circle cx="12" cy="17" r="1" fill="#8fa3b0"/><circle cx="21" cy="17" r="2.5" fill="#141618" stroke="#e8650a" stroke-width="1.5"/><circle cx="21" cy="17" r="1" fill="#8fa3b0"/></svg></span></span><div class="exp-info"><div class="exp-name">Fleet Management International</div><div class="exp-detail">500+ machines · 10+ pays</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="pG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="50%" stop-color="#e8650a"/><stop offset="100%" stop-color="#5a2000"/></linearGradient></defs><path d="M20 2L14 8l-2-2-2 2 4 4-8 8 2 2 8-8 4 4 2-2-2-2 6-6-6-4Z" fill="url(#pG)"/><path d="M14 8l-4 4" stroke="#c8d4dc" stroke-width="1" opacity=".5"/></svg></span></span><div class="exp-info"><div class="exp-name">Mining Equipment Expert</div><div class="exp-detail">CAT · Liebherr · Komatsu · Volvo</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="crG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><rect x="9" y="2" width="3" height="18" fill="url(#crG)"/><rect x="9" y="2" width="12" height="3" fill="#c8d4dc"/><line x1="21" y1="5" x2="10.5" y2="20" stroke="#8fa3b0" stroke-width="1.2"/><rect x="1" y="18" width="8" height="3" rx="1" fill="#8fa3b0"/><circle cx="20" cy="5" r="1.5" fill="#e8650a"/></svg></span></span><div class="exp-info"><div class="exp-name">EPC Projects Management</div><div class="exp-detail">Engineering · Procurement · Construction</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="18" height="22" viewBox="0 0 18 22"><defs><linearGradient id="wdG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7ec8e3"/><stop offset="100%" stop-color="#0a6080"/></linearGradient></defs><path d="M9 0C9 0 1 10 1 15a8 8 0 0 0 16 0C17 10 9 0 9 0Z" fill="url(#wdG)"/><ellipse cx="6" cy="13" rx="2" ry="3" fill="white" opacity=".25" transform="rotate(-15 6 13)"/></svg></span></span><div class="exp-info"><div class="exp-name">Hydraulique & Électromécanique</div><div class="exp-detail">Systèmes hydrauliques complexes</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="22" height="20" viewBox="0 0 22 20"><defs><linearGradient id="bG" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#8f3500"/><stop offset="100%" stop-color="#f5a623"/></linearGradient></defs><rect x="1" y="10" width="5" height="9" rx="1" fill="url(#bG)"/><rect x="8.5" y="5" width="5" height="14" rx="1" fill="url(#bG)"/><rect x="16" y="1" width="5" height="18" rx="1" fill="url(#bG)"/><rect x="1" y="9.5" width="5" height="1.5" rx=".5" fill="#f5a623" opacity=".8"/><rect x="8.5" y="4.5" width="5" height="1.5" rx=".5" fill="#f5a623" opacity=".8"/><rect x="16" y="0.5" width="5" height="1.5" rx=".5" fill="#f5a623" opacity=".8"/><line x1="0" y1="19.5" x2="22" y2="19.5" stroke="#c8d4dc" stroke-width="1" opacity=".4"/></svg></span></span><div class="exp-info"><div class="exp-name">KPI / MTTR / MTBF Tracking</div><div class="exp-detail">Reporting · Optimisation performance</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="pplG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><circle cx="10" cy="5" r="4" fill="url(#pplG)"/><path d="M0 19c0-5.5 4.5-10 10-10s10 4.5 10 10H0Z" fill="url(#pplG)"/><circle cx="20" cy="5" r="3.5" fill="#8fa3b0" opacity=".8"/><path d="M15 19c0-4.4 2.9-8 7-9.5A9.6 9.6 0 0 1 26 19H15Z" fill="#8fa3b0" opacity=".7"/></svg></span></span><div class="exp-info"><div class="exp-name">Leadership & Team Management</div><div class="exp-detail">Encadrement équipes multinationales</div></div></div>
+      <div class="exp-row"><span class="exp-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="rfG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#e8650a"/></linearGradient></defs><path d="M11 2a9 9 0 1 1-6.36 2.64" fill="none" stroke="url(#rfG)" stroke-width="2.5" stroke-linecap="round"/><polygon points="2,2 6,7 7,1" fill="#f5a623"/></svg></span></span><div class="exp-info"><div class="exp-name">Amélioration Continue</div><div class="exp-detail">Lean · Six Sigma mindset</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section id="kpi">
+  <div class="kpi-row">
+    <div class="kpi-block reveal">
+      <div class="kpi-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><radialGradient id="clkG" cx="40%" cy="35%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#3a5060"/></radialGradient></defs><circle cx="11" cy="12" r="9" fill="url(#clkG)"/><circle cx="11" cy="12" r="7.5" fill="#141618" opacity=".8"/><line x1="11" y1="12" x2="11" y2="7" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="12" x2="15" y2="14" stroke="#e8650a" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="12" r="1.2" fill="#e8650a"/><rect x="8" y="1" width="6" height="2.5" rx="1.2" fill="#8fa3b0"/><line x1="4" y1="3" x2="6" y2="5" stroke="#8fa3b0" stroke-width="1.5"/></svg></span></div>
+      <div class="kpi-val" data-target="30" data-suffix="+">0</div>
+      <div class="kpi-lbl">Années d'Expérience</div>
+    </div>
+    <div class="kpi-block reveal">
+      <div class="kpi-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><radialGradient id="glbG" cx="35%" cy="35%"><stop offset="0%" stop-color="#5ba3c9"/><stop offset="100%" stop-color="#0a4060"/></radialGradient></defs><circle cx="11" cy="11" r="10" fill="url(#glbG)"/><ellipse cx="11" cy="11" rx="5.5" ry="10" fill="none" stroke="#c8d4dc" stroke-width=".8" opacity=".5"/><line x1="1" y1="11" x2="21" y2="11" stroke="#c8d4dc" stroke-width=".8" opacity=".5"/><line x1="3" y1="6" x2="19" y2="6" stroke="#c8d4dc" stroke-width=".8" opacity=".4"/><line x1="3" y1="16" x2="19" y2="16" stroke="#c8d4dc" stroke-width=".8" opacity=".4"/><ellipse cx="7" cy="9" rx="3" ry="2" fill="#2d8040" opacity=".7"/><ellipse cx="14" cy="13" rx="4" ry="2.5" fill="#2d8040" opacity=".6"/></svg></span></div>
+      <div class="kpi-val" data-target="10" data-suffix="+">0</div>
+      <div class="kpi-lbl">Pays</div>
+    </div>
+    <div class="kpi-block reveal">
+      <div class="kpi-icon"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="trG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><rect x="0" y="4" width="16" height="12" rx="1.5" fill="#8fa3b0"/><rect x="1" y="5" width="14" height="10" rx="1" fill="#c8d4dc" opacity=".3"/><path d="M16 6h5.5l3.5 5v4H16V6Z" fill="url(#trG)"/><rect x="19" y="7.5" width="4" height="3" rx=".5" fill="#0d0e10" opacity=".6"/><circle cx="4" cy="17" r="2.5" fill="#141618" stroke="#e8650a" stroke-width="1.5"/><circle cx="4" cy="17" r="1" fill="#8fa3b0"/><circle cx="12" cy="17" r="2.5" fill="#141618" stroke="#e8650a" stroke-width="1.5"/><circle cx="12" cy="17" r="1" fill="#8fa3b0"/><circle cx="21" cy="17" r="2.5" fill="#141618" stroke="#e8650a" stroke-width="1.5"/><circle cx="21" cy="17" r="1" fill="#8fa3b0"/></svg></span></div>
+      <div class="kpi-val" data-target="500" data-suffix="+">0</div>
+      <div class="kpi-lbl">Machines Gérées</div>
+    </div>
+    <div class="kpi-block reveal">
+      <div class="kpi-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="chkG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4cd964"/><stop offset="100%" stop-color="#1a8030"/></linearGradient></defs><rect x="1" y="1" width="20" height="20" rx="4" fill="url(#chkG)"/><rect x="1" y="1" width="20" height="4" rx="4" fill="white" opacity=".2"/><polyline points="5,11 9,15 17,7" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="kpi-val" data-target="100" data-suffix="+">0</div>
+      <div class="kpi-lbl">Projets Livrés</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-watermark">PARCOURS</div>
+  <div class="section-header reveal">
+    <span class="section-label">// 02 — Expérience</span>
+    <h2 class="section-title">Parcours <span>Professionnel</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="crG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><rect x="9" y="2" width="3" height="18" fill="url(#crG)"/><rect x="9" y="2" width="12" height="3" fill="#c8d4dc"/><line x1="21" y1="5" x2="10.5" y2="20" stroke="#8fa3b0" stroke-width="1.2"/><rect x="1" y="18" width="8" height="3" rx="1" fill="#8fa3b0"/><circle cx="20" cy="5" r="1.5" fill="#e8650a"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-card">
+        <div class="tl-company">ADAPTIVE ENGINEERING</div>
+        <div class="tl-role">Responsable Maintenance & Opérations Industrielles</div>
+        <div class="tl-date">2024 — PRÉSENT</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> El Jadida, Maroc · Client OCP/FERTINAGRO</div>
+        <div class="tl-desc">Expertise en amélioration continue, gestion d'équipes techniques et optimisation des processus. Gestion de la maintenance, KPI, TPM, coordination fournisseurs et sous-traitants.</div>
+      </div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-company">LIEBHERR NC</div>
+        <div class="tl-role">Manager Mining Machinery — KNS Konimabo</div>
+        <div class="tl-date">OCT. 2021 — JUIL. 2024</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Nouméa, Nouvelle-Calédonie</div>
+        <div class="tl-desc">Supervision des opérations minières, maintenance préventive/curative machines Liebherr, suivi MTTR/MTBF, gestion budgétaire, documentation technique et reporting direction.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-card">
+        <div class="tl-company">MTC MAURITANIE</div>
+        <div class="tl-role">Responsable Technique</div>
+        <div class="tl-date">OCT. 2020 — OCT. 2021</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Nouakchott, Mauritanie</div>
+        <div class="tl-desc">Gestion des équipes, formation des opérateurs, planification maintenance Caterpillar/Komatsu/Bomag/Liebherr, mise en place SAV et procédures commandes pièces.</div>
+      </div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-company">KIN CAILLACE CONGO</div>
+        <div class="tl-role">Responsable Chantier de Carrières</div>
+        <div class="tl-date">JAN. 2019 — AOÛT 2020</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Kinshasa, Congo RDC</div>
+        <div class="tl-desc">Diagnostic/réparation poids lourds, gestion concasseurs, cribles, convoyeurs. Identification gisements, concassage, management équipes, suivi stock magasin.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-card">
+        <div class="tl-company">RAZEL</div>
+        <div class="tl-role">Responsable Atelier Équipements Mobiles Lourds</div>
+        <div class="tl-date">JUIL. 2017 — NOV. 2018</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Hinche, Haïti</div>
+        <div class="tl-desc">Montage ateliers et base vie expatriée, réception machines de France, gestion mécanique avec Storm, maintenance préventive et curative travaux publics.</div>
+      </div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-company">TRACTAFRIC EQUIPMENT INT.</div>
+        <div class="tl-role">Site Manager — Flying Squad</div>
+        <div class="tl-date">AVR. 2011 — JUIN 2017</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Congo RDC · Gabon · Guinée Équatoriale</div>
+        <div class="tl-desc">Client Banro (Namoya/Twangiza) & Comilog (Gabon). Expertise Cat 777D/374FL/6015/349D/D8R/14M/MD5150C. Directeur Technique filiale Guinée Équatoriale.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-card">
+        <div class="tl-company">WIJMA CAMEROUN</div>
+        <div class="tl-role">Directeur Technique</div>
+        <div class="tl-date">JUIN 2004 — FÉV. 2011</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Sud-Ouest Cameroun (Nguti & Babong)</div>
+        <div class="tl-desc">Management service technique, maintenance des équipements mobiles Cat/Komatsu/Liebherr/Volvo/JCB, optimisation performances, sécurité PEFC/FSC, innovation technologique.</div>
+      </div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-company">MOPLAS INTERNATIONAL</div>
+        <div class="tl-role">Responsable Projet EPC</div>
+        <div class="tl-date">FÉV. 1998 — AVR. 2004</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> El Jadida, Maroc · Espagne · Clients OCP/JLEC</div>
+        <div class="tl-desc">Gestion projets EPC, fabrication équipements industriels PRFV/PEHD/PVC, dessin technique AutoCAD/SolidWorks 2D/3D, supervision chantier, montage industriel.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-card">
+        <div class="tl-company">S.F.H. (GROUPE HAZIM)</div>
+        <div class="tl-role">Chef d'Atelier Engins Poids Lourds</div>
+        <div class="tl-date">DÉC. 1995 — DÉC. 1997</div>
+        <div class="tl-loc"><span class="ico3d"><svg width="16" height="22" viewBox="0 0 16 22"><defs><radialGradient id="pinG" cx="35%" cy="30%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></radialGradient></defs><path d="M8 0a8 8 0 0 0-8 8c0 6 8 14 8 14S16 14 16 8A8 8 0 0 0 8 0Z" fill="url(#pinG)"/><circle cx="8" cy="8" r="3.5" fill="white" opacity=".8"/><circle cx="7" cy="7" r="1.2" fill="white" opacity=".4"/></svg></span> Douala, Cameroun</div>
+        <div class="tl-desc">Encadrement techniciens, planification maintenance, gestion stocks pièces, diagnostic/réparation mécanique/hydraulique/électrique, expertise Cat 950F/966C, D6D/D6C, Skidders.</div>
+      </div>
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-empty"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-watermark">SKILLS</div>
+  <div class="section-header reveal">
+    <span class="section-label">// 03 — Expertise</span>
+    <h2 class="section-title">Compé<span>tences</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="22" height="20" viewBox="0 0 22 20"><defs><linearGradient id="bG" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#8f3500"/><stop offset="100%" stop-color="#f5a623"/></linearGradient></defs><rect x="1" y="10" width="5" height="9" rx="1" fill="url(#bG)"/><rect x="8.5" y="5" width="5" height="14" rx="1" fill="url(#bG)"/><rect x="16" y="1" width="5" height="18" rx="1" fill="url(#bG)"/><rect x="1" y="9.5" width="5" height="1.5" rx=".5" fill="#f5a623" opacity=".8"/><rect x="8.5" y="4.5" width="5" height="1.5" rx=".5" fill="#f5a623" opacity=".8"/><rect x="16" y="0.5" width="5" height="1.5" rx=".5" fill="#f5a623" opacity=".8"/><line x1="0" y1="19.5" x2="22" y2="19.5" stroke="#c8d4dc" stroke-width="1" opacity=".4"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">FLEET MANAGEMENT</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">MAINTENANCE MANAGEMENT</span><span class="skill-pct">98%</span></div><div class="skill-track"><div class="skill-fill" data-width="98"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">MINING OPERATIONS</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">EPC PROJECTS</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">HYDRAULICS SYSTEMS</span><span class="skill-pct">98%</span></div><div class="skill-track"><div class="skill-fill" data-width="98"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">MECHANICAL ENGINEERING</span><span class="skill-pct">97%</span></div><div class="skill-track"><div class="skill-fill" data-width="97"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">TEAM LEADERSHIP</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95"></div></div></div>
+    <div class="skill-item reveal"><div class="skill-hdr"><span class="skill-name">AMÉLIORATION CONTINUE</span><span class="skill-pct">96%</span></div><div class="skill-track"><div class="skill-fill" data-width="96"></div></div></div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section id="software">
+  <div class="section-header reveal">
+    <span class="section-label">// 04 — Outils</span>
+    <h2 class="section-title">Logi<span>ciels</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="lapG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="3" y="1" width="20" height="14" rx="1.5" fill="url(#lapG)"/><rect x="4.5" y="2.5" width="17" height="11" rx="1" fill="#0d0e10"/><rect x="4.5" y="2.5" width="17" height="3" fill="#e8650a" opacity=".2"/><rect x="0" y="15" width="26" height="3" rx="1.5" fill="#8fa3b0"/><rect x="10" y="16" width="6" height="1" rx=".5" fill="#4a6070"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="sw-grid">
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="boxG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><path d="M11 1L2 6v10l9 5 9-5V6Z" fill="url(#boxG)"/><path d="M11 1L2 6l9 5 9-5Z" fill="#f5a623"/><path d="M11 6l9-5" stroke="#ffc66a" stroke-width="1" opacity=".5"/><line x1="11" y1="6" x2="11" y2="21" stroke="#ffd090" stroke-width="1" opacity=".4"/><path d="M11 6L2 11" stroke="#ffc66a" stroke-width=".8" opacity=".4"/><line x1="7" y1="3.5" x2="7" y2="8.5" stroke="white" stroke-width="1.2" opacity=".3"/></svg></span></div><div class="sw-name">SAP ERP</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><radialGradient id="blG" cx="35%" cy="35%"><stop offset="0%" stop-color="#5ba3e8"/><stop offset="100%" stop-color="#0a3080"/></radialGradient></defs><circle cx="11" cy="11" r="10" fill="url(#blG)"/><ellipse cx="8" cy="8" rx="4" ry="3" fill="white" opacity=".2"/></svg></span></div><div class="sw-name">ODOO</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="calG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><rect x="1" y="3" width="20" height="18" rx="2" fill="url(#calG)"/><rect x="1" y="3" width="20" height="6" rx="2" fill="#e8650a"/><rect x="6" y="1" width="2.5" height="5" rx="1.2" fill="#8fa3b0"/><rect x="13.5" y="1" width="2.5" height="5" rx="1.2" fill="#8fa3b0"/><rect x="4" y="12" width="3" height="3" rx=".5" fill="#8fa3b0" opacity=".7"/><rect x="9.5" y="12" width="3" height="3" rx=".5" fill="#8fa3b0" opacity=".7"/><rect x="15" y="12" width="3" height="3" rx=".5" fill="#8fa3b0" opacity=".7"/></svg></span></div><div class="sw-name">GMAO</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="18" height="24" viewBox="0 0 18 24"><defs><linearGradient id="ltG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5e623"/><stop offset="100%" stop-color="#e8a00a"/></linearGradient></defs><polygon points="11,0 3,13 9,13 7,24 15,11 9,11" fill="url(#ltG)"/><polygon points="11,0 8,6 10,6 9,11 12,5 10,5" fill="white" opacity=".3"/></svg></span></div><div class="sw-name">STORM</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="bblG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="1" y="1" width="20" height="20" rx="4" fill="url(#bblG)"/><text x="6" y="16" font-family="Arial" font-size="14" font-weight="900" fill="white">B</text></svg></span></div><div class="sw-name">BAAN</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="20" height="24" viewBox="0 0 20 24"><defs><linearGradient id="clipG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><rect x="1" y="3" width="18" height="20" rx="2" fill="url(#clipG)"/><rect x="6" y="0.5" width="8" height="5" rx="2" fill="#8fa3b0"/><rect x="7" y="1.5" width="6" height="3" rx="1.5" fill="#3a5060"/><rect x="4" y="9" width="12" height="1.5" rx=".75" fill="#8fa3b0" opacity=".6"/><rect x="4" y="13" width="10" height="1.5" rx=".75" fill="#8fa3b0" opacity=".5"/><rect x="4" y="17" width="8" height="1.5" rx=".75" fill="#8fa3b0" opacity=".4"/></svg></span></div><div class="sw-name">LISA II</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="24" height="22" viewBox="0 0 24 22"><defs><linearGradient id="rlG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><path d="M1 21L23 21L1 1Z" fill="url(#rlG)"/><path d="M1 21L23 21L1 1Z" fill="none" stroke="#ffd090" stroke-width=".8" opacity=".4"/><line x1="1" y1="17" x2="5" y2="17" stroke="white" stroke-width=".8" opacity=".4"/><line x1="1" y1="13" x2="4" y2="13" stroke="white" stroke-width=".8" opacity=".3"/><line x1="1" y1="9" x2="3" y2="9" stroke="white" stroke-width=".8" opacity=".2"/></svg></span></div><div class="sw-name">AUTOCAD</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="bltG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><polygon points="11,1 19.5,6 19.5,16 11,21 2.5,16 2.5,6" fill="url(#bltG)"/><polygon points="11,1 19.5,6 19.5,10 11,5" fill="white" opacity=".2"/><circle cx="11" cy="11" r="4.5" fill="#141618"/><circle cx="11" cy="11" r="3" fill="#8fa3b0" opacity=".4"/></svg></span></div><div class="sw-name">SOLIDWORKS</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="catYG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD100"/>
+      <stop offset="100%" stop-color="#E6B800"/>
+    </linearGradient>
+    <filter id="catShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <!-- Yellow trapezoid background -->
+  <path d="M3 2 L41 2 L44 28 L0 28 Z" fill="url(#catYG)" filter="url(#catShadow)" rx="1"/>
+  <!-- Top highlight -->
+  <path d="M3 2 L41 2 L42 8 L2 8 Z" fill="white" opacity="0.18"/>
+  <!-- CAT bold text -->
+  <text x="22" y="22" font-family="Arial Black, Arial" font-size="16" font-weight="900" fill="#1A1A1A" text-anchor="middle" letter-spacing="1">CAT</text>
+</svg></span></div><div class="sw-name">CAT SIS</div></div>
+    <div class="sw-card reveal"><div class="sw-icon"><span class="ico3d"><svg width="20" height="20" viewBox="0 0 20 20"><defs><linearGradient id="gearG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="50%" stop-color="#e8650a"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><path d="M17.5 11.2v-2.4l-1.8-.4c-.15-.5-.37-1-.64-1.42l.96-1.56-1.7-1.7-1.56.96c-.43-.27-.93-.5-1.42-.64L10.8 2.5H8.4l-.4 1.8c-.5.15-1 .37-1.42.64L5 3.98l-1.7 1.7.96 1.56c-.27.43-.5.93-.64 1.42L2.5 9.1v2.4l1.8.4c.15.5.37 1 .64 1.42l-.96 1.56 1.7 1.7 1.56-.96c.43.27.93.5 1.42.64l.4 1.8h2.4l.4-1.8c.5-.15 1-.37 1.42-.64l1.56.96 1.7-1.7-.96-1.56c.27-.43.5-.93.64-1.42Z" fill="url(#gearG)"/><circle cx="10" cy="10" r="3" fill="#0d0e10"/><circle cx="10" cy="10" r="2" fill="#c8d4dc" opacity=".4"/></svg></span></div><div class="sw-name">CAT ET</div></div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-header reveal">
+    <span class="section-label">// 05 — Communication</span>
+    <h2 class="section-title">Lan<span>gues</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><radialGradient id="glb2G" cx="35%" cy="35%"><stop offset="0%" stop-color="#5ba3c9"/><stop offset="100%" stop-color="#0a4060"/></radialGradient></defs><circle cx="11" cy="11" r="10" fill="url(#glb2G)"/><ellipse cx="11" cy="11" rx="5.5" ry="10" fill="none" stroke="#c8d4dc" stroke-width=".8" opacity=".5"/><line x1="1" y1="11" x2="21" y2="11" stroke="#c8d4dc" stroke-width=".8" opacity=".5"/><line x1="3" y1="6" x2="19" y2="6" stroke="#c8d4dc" stroke-width=".8" opacity=".4"/><line x1="3" y1="16" x2="19" y2="16" stroke="#c8d4dc" stroke-width=".8" opacity=".4"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="lang-grid">
+    <div class="lang-item reveal"><div class="lang-circle"><svg class="lang-svg" width="100" height="100" viewBox="0 0 100 100"><circle class="lang-track" cx="50" cy="50" r="40"/><circle class="lang-prog" cx="50" cy="50" r="40" data-pct="100"/></svg><div class="lang-pct">100%</div></div><div class="lang-name">Espagnol</div></div>
+    <div class="lang-item reveal"><div class="lang-circle"><svg class="lang-svg" width="100" height="100" viewBox="0 0 100 100"><circle class="lang-track" cx="50" cy="50" r="40"/><circle class="lang-prog" cx="50" cy="50" r="40" data-pct="95"/></svg><div class="lang-pct">95%</div></div><div class="lang-name">Français</div></div>
+    <div class="lang-item reveal"><div class="lang-circle"><svg class="lang-svg" width="100" height="100" viewBox="0 0 100 100"><circle class="lang-track" cx="50" cy="50" r="40"/><circle class="lang-prog" cx="50" cy="50" r="40" data-pct="95"/></svg><div class="lang-pct">95%</div></div><div class="lang-name">Portugais</div></div>
+    <div class="lang-item reveal"><div class="lang-circle"><svg class="lang-svg" width="100" height="100" viewBox="0 0 100 100"><circle class="lang-track" cx="50" cy="50" r="40"/><circle class="lang-prog" cx="50" cy="50" r="40" data-pct="80"/></svg><div class="lang-pct">80%</div></div><div class="lang-name">Anglais</div></div>
+    <div class="lang-item reveal"><div class="lang-circle"><svg class="lang-svg" width="100" height="100" viewBox="0 0 100 100"><circle class="lang-track" cx="50" cy="50" r="40"/><circle class="lang-prog" cx="50" cy="50" r="40" data-pct="40"/></svg><div class="lang-pct">40%</div></div><div class="lang-name">Arabe</div></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-label">// 06 — Diplômes</span>
+    <h2 class="section-title">Certifi<span>cations</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="22" height="24" viewBox="0 0 22 24"><defs><linearGradient id="trpG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5e623"/><stop offset="50%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f5000"/></linearGradient></defs><path d="M5 1h12v9a6 6 0 0 1-12 0V1Z" fill="url(#trpG)"/><path d="M5 1H1v4a4 4 0 0 0 4 4" fill="none" stroke="#c8a020" stroke-width="2"/><path d="M17 1h4v4a4 4 0 0 1-4 4" fill="none" stroke="#c8a020" stroke-width="2"/><path d="M5 1h12v4" fill="white" opacity=".2"/><rect x="9" y="16" width="4" height="4" fill="#c8a020"/><rect x="5" y="20" width="12" height="3" rx="1" fill="url(#trpG)"/><circle cx="11" cy="7" r="2" fill="white" opacity=".3"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card reveal"><div class="cert-icon"><span class="ico3d"><svg width="26" height="22" viewBox="0 0 26 22"><defs><linearGradient id="gradG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><polygon points="13,2 26,8 13,14 0,8" fill="url(#gradG)"/><polygon points="13,2 26,8 13,8" fill="white" opacity=".2"/><path d="M20 11v6c0 2-3.1 4-7 4s-7-2-7-4v-6" fill="none" stroke="#8fa3b0" stroke-width="2"/><circle cx="20" cy="10.5" r="1.5" fill="#e8650a"/><line x1="20" y1="12" x2="20" y2="20" stroke="#e8650a" stroke-width="1.5"/><line x1="17" y1="20" x2="23" y2="20" stroke="#e8650a" stroke-width="1.5"/></svg></span></div><div class="cert-title">Diplôme d'Ingénieur Mécanicien</div><div class="cert-badge">Université de Huelva — 1995</div></div>
+    <div class="cert-card reveal"><div class="cert-icon"><span class="ico3d"><svg width="28" height="20" viewBox="0 0 28 20"><defs><linearGradient id="trcG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><rect x="1" y="6" width="16" height="10" rx="2" fill="url(#trcG)"/><rect x="12" y="2" width="9" height="8" rx="2" fill="#e8650a"/><rect x="13.5" y="3.5" width="5" height="4" rx="1" fill="#0d0e10" opacity=".6"/><circle cx="6" cy="17" r="3.5" fill="#141618" stroke="#c8d4dc" stroke-width="1.5"/><circle cx="6" cy="17" r="1.5" fill="#8fa3b0"/><circle cx="20" cy="17" r="2.5" fill="#141618" stroke="#c8d4dc" stroke-width="1.5"/><rect x="17" y="10" width="9" height="3" rx="1.5" fill="#8fa3b0" opacity=".5"/><line x1="24" y1="6" x2="28" y2="3" stroke="#c8d4dc" stroke-width="1.5"/></svg></span></div><div class="cert-title">Heavy Equipment Specialist</div><div class="cert-badge">FP2 — Huelva 1989</div></div>
+    <div class="cert-card reveal"><div class="cert-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="wG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="50%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#4a6070"/></linearGradient></defs><path d="M16 2a4 4 0 0 0-4 4c0 .5.09 1 .25 1.44L3 16.6 4.4 18l9.16-9.25c.44.16.9.25 1.44.25a4 4 0 1 0 0-8Zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" fill="url(#wG)"/><rect x="2" y="15.5" width="6" height="2.5" rx="1.2" transform="rotate(45 5 16.75)" fill="#e8650a"/></svg></span></div><div class="cert-title">Mécanicien Diéséliste</div><div class="cert-badge">FP1 — Huelva 1986</div></div>
+    <div class="cert-card reveal"><div class="cert-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="starG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5e623"/><stop offset="100%" stop-color="#e8a00a"/></linearGradient></defs><polygon points="11,1 13.9,7.6 21,8.6 15.5,14 17.1,21 11,17.7 4.9,21 6.5,14 1,8.6 8.1,7.6" fill="url(#starG)"/><polygon points="11,1 13.9,7.6 15,8" fill="white" opacity=".3"/></svg></span></div><div class="cert-title">EPC Project Manager</div><div class="cert-badge">30 ans d'expertise terrain</div></div>
+    <div class="cert-card reveal"><div class="cert-icon"><span class="ico3d"><svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="catYG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD100"/>
+      <stop offset="100%" stop-color="#E6B800"/>
+    </linearGradient>
+    <filter id="catShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <!-- Yellow trapezoid background -->
+  <path d="M3 2 L41 2 L44 28 L0 28 Z" fill="url(#catYG)" filter="url(#catShadow)" rx="1"/>
+  <!-- Top highlight -->
+  <path d="M3 2 L41 2 L42 8 L2 8 Z" fill="white" opacity="0.18"/>
+  <!-- CAT bold text -->
+  <text x="22" y="22" font-family="Arial Black, Arial" font-size="16" font-weight="900" fill="#1A1A1A" text-anchor="middle" letter-spacing="1">CAT</text>
+</svg></span></div><div class="cert-title">CAT SIS & ET Specialist</div><div class="cert-badge">Caterpillar Certified Tools</div></div>
+    <div class="cert-card reveal"><div class="cert-icon"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><radialGradient id="glbG" cx="35%" cy="35%"><stop offset="0%" stop-color="#5ba3c9"/><stop offset="100%" stop-color="#0a4060"/></radialGradient></defs><circle cx="11" cy="11" r="10" fill="url(#glbG)"/><ellipse cx="11" cy="11" rx="5.5" ry="10" fill="none" stroke="#c8d4dc" stroke-width=".8" opacity=".5"/><line x1="1" y1="11" x2="21" y2="11" stroke="#c8d4dc" stroke-width=".8" opacity=".5"/><line x1="3" y1="6" x2="19" y2="6" stroke="#c8d4dc" stroke-width=".8" opacity=".4"/><line x1="3" y1="16" x2="19" y2="16" stroke="#c8d4dc" stroke-width=".8" opacity=".4"/><ellipse cx="7" cy="9" rx="3" ry="2" fill="#2d8040" opacity=".7"/><ellipse cx="14" cy="13" rx="4" ry="2.5" fill="#2d8040" opacity=".6"/></svg></span></div><div class="cert-title">Fleet Management Expert</div><div class="cert-badge">500+ Machines · 10+ Pays</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-label">// 07 — Rejoignez-moi</span>
+    <h2 class="section-title">Con<span>tact</span></h2>
+    <div class="section-divider"><div class="sdiv-line"></div><span class="sdiv-icon"><span class="ico3d"><svg width="24" height="22" viewBox="0 0 24 22"><defs><linearGradient id="radG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#8f3500"/></linearGradient></defs><path d="M6 8a8 8 0 0 1 12 0" fill="none" stroke="url(#radG)" stroke-width="2.5" stroke-linecap="round"/><path d="M3 5a12 12 0 0 1 18 0" fill="none" stroke="#e8650a" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><circle cx="12" cy="10" r="2.5" fill="#f5a623"/><line x1="12" y1="12.5" x2="12" y2="22" stroke="#8fa3b0" stroke-width="2"/><line x1="6" y1="22" x2="18" y2="22" stroke="#8fa3b0" stroke-width="1.5"/></svg></span></span><div class="sdiv-line right"></div></div>
+  </div>
+  <div class="contact-shell reveal">
+    <div class="contact-grid">
+      <div class="c-item"><div class="c-ico"><span class="ico3d"><svg width="16" height="26" viewBox="0 0 16 26"><defs><linearGradient id="phG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="1" y="1" width="14" height="24" rx="3" fill="url(#phG)"/><rect x="2.5" y="3" width="11" height="18" rx="1.5" fill="#0d0e10"/><rect x="2.5" y="3" width="11" height="4" fill="#e8650a" opacity=".2"/><circle cx="8" cy="23" r="1.2" fill="#4a6070"/></svg></span></div><div class="c-det"><span class="c-lbl">Téléphone Maroc</span><a href="tel:+212638901877" class="c-val">+212 638 901 877</a></div></div>
+      <div class="c-item"><div class="c-ico"><span class="ico3d"><svg width="16" height="26" viewBox="0 0 16 26"><defs><linearGradient id="phG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8d4dc"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="1" y="1" width="14" height="24" rx="3" fill="url(#phG)"/><rect x="2.5" y="3" width="11" height="18" rx="1.5" fill="#0d0e10"/><rect x="2.5" y="3" width="11" height="4" fill="#e8650a" opacity=".2"/><circle cx="8" cy="23" r="1.2" fill="#4a6070"/></svg></span></div><div class="c-det"><span class="c-lbl">Téléphone Espagne</span><a href="tel:+34637063478" class="c-val">+34 637 063 478</a></div></div>
+      <div class="c-item"><div class="c-ico"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="emlG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="1" y="1" width="24" height="18" rx="2" fill="url(#emlG)"/><polyline points="1,1 13,11 25,1" fill="none" stroke="#c8d4dc" stroke-width="1.5"/><rect x="1" y="1" width="24" height="5" fill="white" opacity=".1"/></svg></span></div><div class="c-det"><span class="c-lbl">Email Principal</span><a href="mailto:avecesar2007@hotmail.com" class="c-val">avecesar2007@hotmail.com</a></div></div>
+      <div class="c-item"><div class="c-ico"><span class="ico3d"><svg width="26" height="20" viewBox="0 0 26 20"><defs><linearGradient id="emlG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8fa3b0"/><stop offset="100%" stop-color="#3a5060"/></linearGradient></defs><rect x="1" y="1" width="24" height="18" rx="2" fill="url(#emlG)"/><polyline points="1,1 13,11 25,1" fill="none" stroke="#c8d4dc" stroke-width="1.5"/><rect x="1" y="1" width="24" height="5" fill="white" opacity=".1"/></svg></span></div><div class="c-det"><span class="c-lbl">Email Secondaire</span><a href="mailto:juliocesar1970@outlook.com" class="c-val">juliocesar1970@outlook.com</a></div></div>
+      <div class="c-item c-full"><div class="c-ico"><span class="ico3d"><svg width="22" height="22" viewBox="0 0 22 22"><defs><linearGradient id="liG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0077b5"/><stop offset="100%" stop-color="#004a77"/></linearGradient></defs><rect x="1" y="1" width="20" height="20" rx="3" fill="url(#liG)"/><rect x="4" y="8.5" width="3" height="9.5" fill="white"/><circle cx="5.5" cy="5.5" r="2" fill="white"/><path d="M10 8.5h3v2s1-2.5 4-2.5 3 2 3 4V18h-3v-5c0-1.5-.5-2.5-2-2.5s-2 1.5-2 2.5V18h-3V8.5Z" fill="white"/></svg></span></div><div class="c-det"><span class="c-lbl">LinkedIn Profile</span><a href="https://www.linkedin.com/in/avecesar2007" target="_blank" class="c-val">linkedin.com/in/avecesar2007</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">J·C·H</div>
+  <div class="footer-copy">© 2026 JULIO CÉSAR HERNANDEZ | FLEET MANAGEMENT & INDUSTRIAL OPERATIONS EXPERT · EL JADIDA · MAROC</div>
+</footer>
+
+<div id="back-top" title="Retour en haut">▲</div>
+
+<script>
+// PRELOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const p=document.getElementById('preloader');
+    p.style.opacity='0';
+    setTimeout(()=>p.style.display='none',800);
+  },2400);
+});
+
+// THEME (kept for compatibility, repurposed)
+document.querySelector('.nav-status')?.addEventListener('click',()=>{
+  document.body.classList.toggle('light');
+});
+
+// BACK TO TOP
+const btt=document.getElementById('back-top');
+window.addEventListener('scroll',()=>btt.classList.toggle('visible',window.scrollY>400));
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// CANVAS - Industrial particle field (steel sparks)
+const cv=document.getElementById('bg-canvas');
+const ctx=cv.getContext('2d');
+cv.width=window.innerWidth;cv.height=window.innerHeight;
+window.addEventListener('resize',()=>{cv.width=window.innerWidth;cv.height=window.innerHeight;});
+
+class Spark {
+  constructor(){
+    this.reset();
+  }
+  reset(){
+    this.x=Math.random()*cv.width;
+    this.y=Math.random()*cv.height;
+    this.vx=(Math.random()-.5)*.5;
+    this.vy=(Math.random()-.5)*.5;
+    this.life=Math.random()*200+100;
+    this.maxLife=this.life;
+    this.size=Math.random()*2+.5;
+    this.orange=Math.random()>.7;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;this.life--;
+    if(this.life<=0||this.x<0||this.x>cv.width||this.y<0||this.y>cv.height)this.reset();
+  }
+  draw(){
+    const a=(this.life/this.maxLife)*0.6;
+    ctx.save();
+    ctx.globalAlpha=a;
+    ctx.fillStyle=this.orange?'#e8650a':'#8fa3b0';
+    ctx.fillRect(this.x,this.y,this.size,this.size);
+    ctx.restore();
+  }
+}
+
+// Grid dots
+const dots=[];
+const gS=90;
+for(let x=0;x<cv.width;x+=gS)for(let y=0;y<cv.height;y+=gS)dots.push({x,y,a:Math.random()*.06+.02,phase:Math.random()*Math.PI*2});
+
+const sparks=Array.from({length:80},()=>new Spark());
+
+let frame=0;
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // grid dots
+  dots.forEach(d=>{
+    const pulse=d.a*(1+.5*Math.sin(frame*.02+d.phase));
+    ctx.save();ctx.globalAlpha=pulse;ctx.fillStyle='#c8d4dc';
+    ctx.fillRect(d.x-.5,d.y-.5,1,1);ctx.restore();
+  });
+  // sparks
+  sparks.forEach(s=>{s.update();s.draw();});
+  // occasional bright spark
+  if(frame%40===0){
+    const sx=Math.random()*cv.width,sy=Math.random()*cv.height;
+    ctx.save();ctx.globalAlpha=.8;ctx.fillStyle='#f5a623';
+    ctx.fillRect(sx,sy,1.5,1.5);ctx.restore();
+  }
+  frame++;
+  requestAnimationFrame(draw);
+}
+draw();
+
+// REVEAL
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*60);});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// KPI COUNTERS
+function animCounter(el){
+  const target=parseInt(el.dataset.target),suffix=el.dataset.suffix||'';
+  let cur=0;const step=Math.ceil(target/55);
+  const iv=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur+suffix;if(cur>=target)clearInterval(iv);},22);
+}
+const kpiObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(animCounter);kpiObs.unobserve(e.target);}});
+},{threshold:.5});
+document.querySelectorAll('#kpi').forEach(el=>kpiObs.observe(el));
+
+// SKILL BARS
+const skObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.skill-fill').forEach(b=>setTimeout(()=>b.style.width=b.dataset.width+'%',200));skObs.unobserve(e.target);}});
+},{threshold:.3});
+document.querySelectorAll('#skills').forEach(el=>skObs.observe(el));
+
+// LANGUAGE CIRCLES
+const lgObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.lang-prog').forEach(c=>{
+    const pct=parseInt(c.dataset.pct),circ=251;
+    setTimeout(()=>c.style.strokeDashoffset=circ*(1-pct/100),300);
+  });lgObs.unobserve(e.target);}});
+},{threshold:.3});
+document.querySelectorAll('#languages').forEach(el=>lgObs.observe(el));
+
+// PARALLAX
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const grid=document.querySelector('.hero-grid');
+  const mach=document.querySelector('.hero-machine');
+  if(grid)grid.style.transform=`translateY(${y*.25}px)`;
+  if(mach)mach.style.transform=`translateY(${-y*.15}px)`;
+});
+</script>
+</body>
+</html>
